@@ -1,8 +1,8 @@
 """Dedup-precision metric (Sub-design C INC 2 / design §3 Instrument 2).
 
 Measures canonicalization quality on a hand-labeled fixture. **PRECISION-gated**:
-a false merge (collapsing two distinct people, e.g. typing Kai as a person and
-merging him into person-Kai) is the catastrophic error, so the gate trips on a
+a false merge (collapsing two distinct people, e.g. merging an assistant with a person
+who has the same name) is the catastrophic error, so the gate trips on a
 precision drop — not recall (a missed merge is recoverable).
 
 Pure: the ``predict_merge`` / ``predict_is_entity`` functions (the real

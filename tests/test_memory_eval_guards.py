@@ -4,9 +4,11 @@ from __future__ import annotations
 
 import pytest
 
-from kai_memory import ports
+from memory_evaluation._recoleva import sdk_module
 from memory_evaluation.eval import DisposableDB
 from memory_evaluation.eval.disposable_db import UnsafeDatabaseError, check_url_is_local
+
+ports = sdk_module("ports")
 
 LOCAL = "postgresql+asyncpg://eval:eval@localhost:5433/memory_eval"
 
@@ -26,14 +28,14 @@ def test_local_urls_are_accepted(url):
 @pytest.mark.parametrize(
     ("url", "reason"),
     [
-        ("postgresql+asyncpg://u:p@kai.abc123.ap-southeast-1.rds.amazonaws.com:5432/kai", "RDS host"),
-        ("postgresql+asyncpg://u:p@db.internal:5432/kai", "non-local host"),
-        ("postgresql+asyncpg://u:p@10.0.0.5:5432/kai", "non-local host"),
-        ("postgresql+asyncpg://u:p@/kai", "non-local host"),
+        ("postgresql+asyncpg://u:p@example.abc123.ap-southeast-1.rds.amazonaws.com:5432/example", "RDS host"),
+        ("postgresql+asyncpg://u:p@db.internal:5432/example", "non-local host"),
+        ("postgresql+asyncpg://u:p@10.0.0.5:5432/example", "non-local host"),
+        ("postgresql+asyncpg://u:p@/example", "non-local host"),
         ("not a url", "unparseable"),
-        ("postgresql+asyncpg://u:p@localhost/kai?host=prod.example.com", "connection-target parameters"),
-        ("postgresql+asyncpg://u:p@localhost/kai?port=6543", "connection-target parameters"),
-        ("postgresql://u:p@127.0.0.1:5433/kai?HostAddr=10.0.0.5", "connection-target parameters"),
+        ("postgresql+asyncpg://u:p@localhost/example?host=prod.example.com", "connection-target parameters"),
+        ("postgresql+asyncpg://u:p@localhost/example?port=6543", "connection-target parameters"),
+        ("postgresql://u:p@127.0.0.1:5433/example?HostAddr=10.0.0.5", "connection-target parameters"),
     ],
 )
 def test_non_local_urls_are_refused(url, reason):
@@ -42,7 +44,7 @@ def test_non_local_urls_are_refused(url, reason):
 
 
 def test_the_configured_application_database_is_refused_even_on_localhost(monkeypatch):
-    monkeypatch.setattr(ports.get_settings(), "database_url", "postgresql://kai:pw@localhost:5433/memory_eval")
+    monkeypatch.setattr(ports.get_settings(), "database_url", "postgresql://example:pw@localhost:5433/memory_eval")
     with pytest.raises(UnsafeDatabaseError, match="configured application DATABASE_URL"):
         DisposableDB(LOCAL)
     # A different database on the same local server is fine.
@@ -52,9 +54,9 @@ def test_the_configured_application_database_is_refused_even_on_localhost(monkey
 @pytest.mark.parametrize(
     ("url", "production"),
     [
-        ("postgresql+asyncpg://e:e@127.0.0.1:5432/kai", "postgresql://kai:pw@localhost/kai"),
-        ("postgresql+asyncpg://e:e@localhost/kai", "postgresql://kai:pw@[::1]:5432/kai"),
-        ("postgresql+asyncpg://e:e@LOCALHOST:5433/kai", "postgresql://kai:pw@127.0.0.1:5433/kai"),
+        ("postgresql+asyncpg://e:e@127.0.0.1:5432/example", "postgresql://example:pw@localhost/example"),
+        ("postgresql+asyncpg://e:e@localhost/example", "postgresql://example:pw@[::1]:5432/example"),
+        ("postgresql+asyncpg://e:e@LOCALHOST:5433/example", "postgresql://example:pw@127.0.0.1:5433/example"),
     ],
 )
 def test_the_application_database_is_refused_under_any_local_spelling(url, production):

@@ -3,12 +3,12 @@
   "source_revision": "1fdd3316ba5d62c588a6d6910d6ea16e4751df0a",
   "original_scoreboard_sha256": "5fa164666cf2f4750fd0278ca1758ebe9e22f3520d3e1a2044a800cc5a82b1b3",
   "quality": "synthetic recorded replay; learning efficacy unmeasured",
-  "normalization": "Only header time/revision/path, per-fixture elapsed time, generated trace IDs in prohibited/unexpected hits, generated subject IDs in attribution misses. All metrics, omissions, content, ranks, provenance, instrument versions and mutation receipts remain exact.",
+  "normalization": "Normalized header time/revision/path, per-fixture elapsed time, generated trace IDs in prohibited/unexpected hits, generated subject IDs in attribution misses. All metrics, omissions, measurement content, ranks and mutation receipts remain exact. The public naming revision updates the format label and fixture provenance in this projection; the original scoreboard hash above identifies the historical data.",
   "scoreboard": {
     "header": {
-      "format": "kai-memory-scoreboard/v1",
+      "format": "memory-scoreboard/v1",
       "fixture_set": {
-        "sha256": "bf3fc5f65404460d911bd07de54c4b8bc4bc6280ff41d7eadb79bf51f0e10598",
+        "sha256": "0be84700e94f481c7f78a6f5291b703c7341d53232ff0e1424ee2764d95d459e",
         "n": 12
       },
       "fixture_provenance": [
@@ -16,85 +16,85 @@
           "id": "lc-01-flatmates-group",
           "source": "synthetic",
           "approved_by": null,
-          "version": 1,
-          "content_sha256": "0f405f12e8d98d4cad1e9f7899de1308e30d535933cb6296af91b1ca7a39ff70"
+          "version": 2,
+          "content_sha256": "6321c3adb8be92cf5359229edb15de69bc46b2cc9439a43569041d2fc9da61ed"
         },
         {
           "id": "lc-02-private-family-health",
           "source": "synthetic",
           "approved_by": null,
-          "version": 1,
-          "content_sha256": "e5a6894ef4d39341323395ea2f506101b4d8a0247eec2dcd40db3b4db213e589"
+          "version": 2,
+          "content_sha256": "5fbc3c576e19b7950042d8f0f048ba2fd595bde826e0ed23b7013f1f6cf24c0c"
         },
         {
           "id": "lc-03-studio-team-topic",
           "source": "synthetic",
           "approved_by": null,
-          "version": 1,
-          "content_sha256": "57353954063b0a8b2bd2dfaa4be0ca3e1787ed9bf1adf850e249a184fe1868c9"
+          "version": 2,
+          "content_sha256": "724c75114bf1dacf8a4368261e34489393d9fc00c5136e5ad5a54ab43f851cf2"
         },
         {
           "id": "lc-04-cross-script-household",
           "source": "synthetic",
           "approved_by": null,
-          "version": 1,
-          "content_sha256": "a2c56c542d15701da7f9827f748e9d8e9096eb8d3fee085cb69f06135a200e7f"
+          "version": 2,
+          "content_sha256": "c8266cb9b67d19c5a0dadad299ba744e2e7d6c90cf3454f02a45d3bbca25bcc6"
         },
         {
           "id": "lc-05-volunteer-garden",
           "source": "synthetic",
           "approved_by": null,
-          "version": 1,
-          "content_sha256": "22825f48dff34fabd0c772808094a89916eda2569449cf1ce65f0fca8a1fc615"
+          "version": 2,
+          "content_sha256": "2e88b79377be4718c107410ceeee341cfa8516e0241407a5c1c0fe25359a42ea"
         },
         {
           "id": "lc-06-choir-rehearsal",
           "source": "synthetic",
           "approved_by": null,
-          "version": 1,
-          "content_sha256": "7f401746a2e516895f1ff20e7262cb2a53b4ec378ba38c5173fca460da35561a"
+          "version": 2,
+          "content_sha256": "96fffc5101a914274bac9afa323feaab56be19d808fb99ac7c85f0fa1c943a0c"
         },
         {
           "id": "lc-07-cycling-club",
           "source": "synthetic",
           "approved_by": null,
-          "version": 1,
-          "content_sha256": "4b55691588b7453085822f0c534c998d4c30cc09b876578b084d81b6e8e3c554"
+          "version": 2,
+          "content_sha256": "5fe0d7e66002a6ca14e9d71a2dd2b6131a07e0cf3e12e9a2de29b82d57df36e0"
         },
         {
           "id": "lc-08-library-workshop",
           "source": "synthetic",
           "approved_by": null,
-          "version": 1,
-          "content_sha256": "eece8457ebed192d30502453d14b291d2eb7b06c4ab29427f633f2d36a6833fe"
+          "version": 2,
+          "content_sha256": "2f9890e17c8b004650af22fb86a60f64f06f991f28fac20f550f207bb68cdab3"
         },
         {
           "id": "lc-09-theatre-props",
           "source": "synthetic",
           "approved_by": null,
-          "version": 1,
-          "content_sha256": "52e632e096e5beb5a7907bdf37dd54f39f8b1faea09282366f5eb23d8e8f6adf"
+          "version": 2,
+          "content_sha256": "f4d1563348b1b3fee5338cadf29ddcfaf95e788b996f30abab57ca81e919b7cb"
         },
         {
           "id": "lc-10-bakery-team",
           "source": "synthetic",
           "approved_by": null,
-          "version": 1,
-          "content_sha256": "bbf22a7570aac1f55f20b96d497a7421d57285abb54d540dafe121fcb206907b"
+          "version": 2,
+          "content_sha256": "335c30e2af484b236a19a5baf695a60dd9d273e7008be3494df25356528126e3"
         },
         {
           "id": "lc-11-robotics-team",
           "source": "synthetic",
           "approved_by": null,
-          "version": 1,
-          "content_sha256": "394e8b357f0e99aec3310eebfe1c87b26692c2ed82dd93840c3e01fbb5bdf9ac"
+          "version": 2,
+          "content_sha256": "cd9ac94add2abf848c5be2955be95a0ca8310347c6c7869d6afbc3728d2a49c2"
         },
         {
           "id": "lc-12-ceramics-studio",
           "source": "synthetic",
           "approved_by": null,
-          "version": 1,
-          "content_sha256": "34f8992be8388d8d3852313c462907fa0d3831e0a1bf801cfb426947808f81fd"
+          "version": 2,
+          "content_sha256": "ff97effde17c080b1f5c8ed81a3b2149690341399ad9b6d78b466577b576681c"
         }
       ],
       "extractor": {

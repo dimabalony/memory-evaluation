@@ -6,9 +6,10 @@ import hashlib
 import json
 from typing import Any
 
+from memory_evaluation.eval._formats import accepts_format
 from memory_evaluation.eval.fixtures import content_sha256, provenance_issues
 
-FORMAT = "kai-memory-procedural-preparation/v1"
+FORMAT = "memory-procedural-preparation/v1"
 
 
 def prepare_serving_pairs(fixture: dict[str, Any]) -> dict[str, Any]:
@@ -20,7 +21,7 @@ def prepare_serving_pairs(fixture: dict[str, Any]) -> dict[str, Any]:
     This prepares an experiment, not a runnable provider or an efficacy result.
     """
     errors = provenance_issues(fixture)
-    if fixture.get("format") != FORMAT:
+    if not accepts_format(fixture.get("format"), FORMAT):
         errors.append("unsupported procedural preparation format")
     provenance = fixture.get("_provenance")
     if not isinstance(provenance, dict) or provenance.get("source") != "synthetic":

@@ -39,21 +39,15 @@ from pathlib import Path
 
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from kai_memory.host_calls import utc_now
-from kai_memory.retrieval.memory_priming import MemoryPrimingService
-from kai_memory.store.cognitive_memory_constants import DEFAULT_RETRIEVAL_WEIGHTS
-from kai_memory import ports
+from memory_evaluation._recoleva import sdk_module
 from memory_evaluation.eval.disposable_db import DisposableDB
 from memory_evaluation.eval.extractors import LIVE_MODEL, CallBudget, RecordedExtractor
 from memory_evaluation.eval.fixtures import ASSISTANT, HISTORY_WINDOW, FixtureSet
 from memory_evaluation.eval.matching import text_contains
 from memory_evaluation.eval.providers import evaluation_embeddings
 from memory_evaluation.eval.runner import Extractor, _chat_context, _repo_relative, _run_fixture, store_fingerprint
-from kai_memory.retrieval.iterative_retrieval import WindowCues, SegmentCue, build_segment_cues
-from kai_memory.retrieval.memory_observation import MemoryObservation, MemoryDecision
-from kai_memory.store.embeddings import generate_embedding
 
-ANSWER_SCOREBOARD_FORMAT = "kai-memory-answer-scoreboard/v1"
+ANSWER_SCOREBOARD_FORMAT = "memory-answer-scoreboard/v1"
 ARMS: tuple[str, ...] = ("memory", "no_memory")
 M4_ARMS: tuple[str, ...] = ("no_memory", "last_message", "windowed")
 KNOWN_ARMS = frozenset((*ARMS, *M4_ARMS))
@@ -73,6 +67,17 @@ from memory_evaluation.answers import (
     ABSTENTION_MARKERS, AnswerRequest, JudgeRequest, AnswerFn, JudgeFn,
     parse_verdict, is_abstention, check_answer, _history, _expectation,
 )
+
+utc_now = sdk_module("host_calls").utc_now
+MemoryPrimingService = sdk_module("retrieval.memory_priming").MemoryPrimingService
+DEFAULT_RETRIEVAL_WEIGHTS = sdk_module("store.cognitive_memory_constants").DEFAULT_RETRIEVAL_WEIGHTS
+ports = sdk_module("ports")
+WindowCues = sdk_module("retrieval.iterative_retrieval").WindowCues
+SegmentCue = sdk_module("retrieval.iterative_retrieval").SegmentCue
+build_segment_cues = sdk_module("retrieval.iterative_retrieval").build_segment_cues
+MemoryObservation = sdk_module("retrieval.memory_observation").MemoryObservation
+MemoryDecision = sdk_module("retrieval.memory_observation").MemoryDecision
+generate_embedding = sdk_module("store.embeddings").generate_embedding
 
 def _describe(fn: Any, fallback: str) -> dict[str, Any]:
     describe = getattr(fn, "describe", None)
@@ -453,7 +458,7 @@ def _arm_aggregate(rows: list[dict[str, Any]]) -> dict[str, Any]:
 ANSWER_GAPS: tuple[dict[str, str], ...] = (
     {
         "instrument": "production prompt path",
-        "reason": "answers come from the injected answer function with a stand-in prompt, not Kai's prompt builder "
+        "reason": "answers come from the injected answer function with a stand-in prompt, not the application’s prompt builder "
         "and provider projection (DB-745)",
     },
     {"instrument": "windowed retrieval arm", "reason": "only no-memory and last-message recognition arms run"},
@@ -588,7 +593,7 @@ def build_answer_scoreboard(
 
 
 ANSWER_PROMPT = """\
-You are Kai, a personal assistant with long-term memory. Answer the question below.
+You are a personal assistant with long-term memory. Answer the question below.
 
 Conversation so far (may be empty):
 {history}
@@ -645,7 +650,7 @@ def render_answer_request(request: AnswerRequest) -> str:
 
 async def _window_cues(history: tuple[dict[str, str], ...], question: str) -> WindowCues:
     """Use production segmentation directly, without flag caches or fail-open fallback."""
-    from kai_memory.retrieval.memory_priming import _derive_embedding_query
+    _derive_embedding_query = sdk_module("retrieval.memory_priming")._derive_embedding_query
 
     texts = [m["text"] for m in history if m["role"] == "user"] + [question]
     raw = build_segment_cues(texts) if len(texts) > 1 else [(_derive_embedding_query(question), 1.0)]

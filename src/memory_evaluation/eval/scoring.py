@@ -15,13 +15,15 @@ from __future__ import annotations
 import hashlib
 from typing import Any
 
-from kai_memory.host_calls import utc_now
-from kai_memory.extraction.memory_extraction import EXTRACTION_PROMPT
-from kai_memory.canonicalization import same_canonical_entity
+from memory_evaluation._recoleva import sdk_module
 from memory_evaluation.eval.fixtures import FixtureSet
 from memory_evaluation.eval.matching import matching_fact, prohibited_matches, text_contains
 
-SCOREBOARD_FORMAT = "kai-memory-scoreboard/v1"
+utc_now = sdk_module("host_calls").utc_now
+EXTRACTION_PROMPT = sdk_module("extraction.memory_extraction").EXTRACTION_PROMPT
+same_canonical_entity = sdk_module("canonicalization").same_canonical_entity
+
+SCOREBOARD_FORMAT = "memory-scoreboard/v1"
 ECHO_KINDS = frozenset({"assistant_echo", "recalled_echo"})
 
 # Every §6 instrument this run does not measure (design 2026-10-09, §6 table).

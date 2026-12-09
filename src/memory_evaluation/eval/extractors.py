@@ -17,7 +17,9 @@ import hashlib
 from dataclasses import dataclass, field
 from typing import Any, cast
 
-from kai_memory import ports
+from memory_evaluation._recoleva import sdk_module
+
+ports = sdk_module("ports")
 
 LIVE_MODEL = "haiku-5.5"
 # Routing-aware budget estimates per million tokens (input, output). Haiku 5.5

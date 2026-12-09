@@ -23,6 +23,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.13'
+      - name: Check tracked files for retired identifiers
+        run: python scripts/check_public_names.py
       - name: Build source archive and wheel from that archive
         run: |
           python -m pip install build

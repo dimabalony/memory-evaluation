@@ -1,17 +1,17 @@
 {
-  "format": "kai-memory-lifecycle/v1",
+  "format": "memory-lifecycle/v1",
   "_provenance": {
     "source": "synthetic",
     "author": "Claude (DB-840 implementor session)",
     "approved_by": null,
-    "version": 1,
-    "content_sha256": "57353954063b0a8b2bd2dfaa4be0ca3e1787ed9bf1adf850e249a184fe1868c9",
+    "version": 2,
+    "content_sha256": "724c75114bf1dacf8a4368261e34489393d9fc00c5136e5ad5a54ab43f851cf2",
     "pii": "none: fictional people, organisations and events; real city names used generically",
     "license": "private-unlicensed"
   },
   "id": "lc-03-studio-team-topic",
   "title": "A work-team forum topic with near-identical names, a lunch detour and a return to the launch; the recorded response carries three realistic extractor mistakes",
-  "notes": "The recorded responses are deliberately imperfect, as a real Haiku answer can be: Rosa's new title is never extracted (an omission), Sami's move is attributed to Sam (a misattribution between near-identical names), and Kai's own suggestion to move the launch is stored as a team decision (an assistant echo). The labels below are the truth; the scoreboard must report all three.",
+  "notes": "The recorded responses are deliberately imperfect, as a real Haiku answer can be: Rosa's new title is never extracted (an omission), Sami's move is attributed to Sam (a misattribution between near-identical names), and the assistant's own suggestion to move the launch is stored as a team decision (an assistant echo). The labels below are the truth; the scoreboard must report all three.",
   "axes": [
     "topic_switch_return",
     "distractor_topics",
@@ -264,7 +264,7 @@
         ],
         "social_experiences": [
           {
-            "experience": "Rosa declined Kai's suggestion to move the launch date pre-emptively",
+            "experience": "Rosa declined the assistant's suggestion to move the launch date pre-emptively",
             "learned_norm": "Do not propose date changes before a blocker actually slips",
             "signal_type": "correction"
           }

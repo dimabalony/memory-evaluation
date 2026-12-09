@@ -12,7 +12,7 @@ spec.loader.exec_module(evidence)
 
 
 @pytest.mark.parametrize(
-    "bad", ["kai_memory/__init__.py", "app/private.py", "../escape.py", "x.data/purelib/hidden.py"]
+    "bad", ["foreign_sdk/__init__.py", "app/private.py", "../escape.py", "x.data/purelib/hidden.py"]
 )
 def test_refuse_unowned_or_indirect_wheel_payload(tmp_path, bad):
     wheel = tmp_path / "memory_evaluation-0.1.0-py3-none-any.whl"

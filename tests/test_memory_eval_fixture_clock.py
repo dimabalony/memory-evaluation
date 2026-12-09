@@ -5,8 +5,10 @@ from types import SimpleNamespace
 
 import pytest
 
-from kai_memory import ports
+from memory_evaluation._recoleva import sdk_module
 from memory_evaluation.eval import runner
+
+ports = sdk_module("ports")
 
 HOST_NOW = datetime(2030, 1, 1, tzinfo=UTC)
 FIXTURES = {

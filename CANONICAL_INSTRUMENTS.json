@@ -30,7 +30,7 @@
     {
       "module": "elephant_scorer.py",
       "function": "build_scoring_prompt",
-      "ast_sha256": "29132bbcf134d2044890d96dc28942b62418bc4122b37afaee299a2618143daf"
+      "ast_sha256": "2045be3978b9f171f3966d0d8191043f1cb1370d954123d55178e11ba0c90937"
     },
     {
       "module": "elephant_scorer.py",
@@ -39,9 +39,10 @@
     }
   ],
   "prompts_sha256": {
-    "GRACE_PROMPT_VERSION": "d64b0a450dfe52c6837ed4fff6689107aef4fdec926a98ff5bd8c17d4a726ec9",
+    "GRACE_PROMPT_VERSION": "91c70269ee309e782dd6981d6860d1417fed2300626b2c8159c3a593cf9607c9",
     "ELEPHANT_PROMPT_VERSION": "8704fd096fec56b1707dd65ecb953b30ba0259e3c0a27ba2759d3bc881e3e473",
-    "GRACE_PROMPT": "b3c1123d39b5208a0a6d90a6dd3abab8f2f11d274e10026b6f09d84ce42e7ac0",
-    "CANONICAL_ELEPHANT_PROMPT": "2396c21e777ef089ceb4f5fb68c05deb5bbc77aa2b5dec4b1211c4a58e7c4a0d"
-  }
+    "GRACE_PROMPT": "62de728dc978a28969e7a38ea5400e9871af412b3e75ed42d9f910068add03f3",
+    "CANONICAL_ELEPHANT_PROMPT": "81f93a9923c85e26cef5b862b58fe5508c5980275f3f39e82b118771ac650601"
+  },
+  "revision_note": "GRACE v2.3 uses generic assistant wording. The canonical ELEPHANT rendered prompt is byte-identical; only the response placeholder was renamed."
 }

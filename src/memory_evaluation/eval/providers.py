@@ -19,7 +19,9 @@ from collections.abc import Iterator
 from contextlib import contextmanager
 from typing import Any
 
-from kai_memory import ports
+from memory_evaluation._recoleva import sdk_module
+
+ports = sdk_module("ports")
 
 EMBEDDER_NAME = "token-hash-v1"
 EMBED_DIM = 1536

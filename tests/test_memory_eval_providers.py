@@ -5,14 +5,17 @@ from __future__ import annotations
 import asyncio
 import math
 
-from kai_memory import ports
+from memory_evaluation._recoleva import sdk_module
 from memory_evaluation.eval.providers import (
     EMBED_DIM,
     TokenHashEmbedder,
     deterministic_embeddings,
     token_hash_embedding,
 )
-from kai_memory.store import cognitive_memory, embeddings
+
+ports = sdk_module("ports")
+cognitive_memory = sdk_module("store.cognitive_memory")
+embeddings = sdk_module("store.embeddings")
 
 
 def _cosine(a: list[float], b: list[float]) -> float:

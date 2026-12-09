@@ -9,7 +9,7 @@ pinned SDK artifact installed. PostgreSQL integration tests require a fresh loca
 pgvector database through `EVAL_DATABASE_URL`; they fail when explicitly invoked
 without that URL. Never use production storage or an existing populated database.
 
-Keep backend-neutral imports free of `kai_memory`, `app`, and SQLAlchemy.
+Keep backend-neutral imports free of Recoleva, `app`, and SQLAlchemy.
 SDK white-box lifecycle measurements belong in the optional adapter, not in a
 fake generic schema. Preserve historical score/prompt/fixture versions when
 refactoring. Changes to measurement semantics require explicit instrument versions

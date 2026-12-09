@@ -1,16 +1,16 @@
 {
-  "format": "kai-memory-procedural-preparation/v1",
+  "format": "memory-procedural-preparation/v1",
   "_provenance": {
     "source": "synthetic",
     "author": "DB-883",
     "approved_by": null,
-    "version": 1,
+    "version": 2,
     "pii": false,
-    "content_sha256": "3acd129565bfac52a8d2e34df6294ced3ea17f5025ae4e5c834ae3310e61e827"
+    "content_sha256": "e8ab8812f0f8591c10373a4475f91d15a8a5de87a7adbba1e6592f44f25b2835"
   },
   "hosts": [
     "atlas",
-    "kai"
+    "assistant"
   ],
   "repeats": 3,
   "model_settings": {

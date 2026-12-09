@@ -5,11 +5,13 @@ from __future__ import annotations
 
 import pytest
 
+from memory_evaluation._recoleva import sdk_module
 from memory_evaluation.eval import build_scoreboard
 from memory_evaluation.eval.fixtures import FixtureSet
 from memory_evaluation.eval.scoring import GAPS, score_fixture
-from kai_memory import ports
-from kai_memory.sdk import _parse_object
+
+ports = sdk_module("ports")
+_parse_object = sdk_module("sdk")._parse_object
 
 PAT, LEE = "e-pat", "e-lee"
 

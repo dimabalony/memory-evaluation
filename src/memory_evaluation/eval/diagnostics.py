@@ -106,7 +106,7 @@ def summarize_repeats(reports: list[dict[str, Any]], fixture_set: FixtureSet) ->
             "by_label": groups,
         }
     return {
-        "format": "kai-memory-repeat-diagnostics/v1",
+        "format": "memory-repeat-diagnostics/v1",
         "report_only": True,
         "repeat_target": 3,
         "repeat_count": len(reports),

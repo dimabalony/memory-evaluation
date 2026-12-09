@@ -8,6 +8,7 @@ from pathlib import Path
 
 import pytest
 
+from memory_evaluation._recoleva import sdk_module
 from memory_evaluation.eval import build_answer_scoreboard, load_fixture_set
 from memory_evaluation.eval.answering import (
     AnswerRequest,
@@ -149,8 +150,8 @@ def fake_inference(monkeypatch):
         seen.append(prompt)
         return "She lives in Leeds."
 
-    monkeypatch.setattr("kai_memory.ports.call_llm_text", fake_call)
-    monkeypatch.setattr("kai_memory.ports.get_provider_for_model", lambda settings, model: object())
+    monkeypatch.setattr(sdk_module("ports"), "call_llm_text", fake_call)
+    monkeypatch.setattr(sdk_module("ports"), "get_provider_for_model", lambda settings, model: object())
     return seen
 
 
@@ -217,8 +218,8 @@ def test_live_haiku55_answerer_disables_thinking_and_retains_text_headroom(monke
         seen.append(kwargs)
         return "She lives in Leeds."
 
-    monkeypatch.setattr("kai_memory.ports.call_llm_text", fake_call)
-    monkeypatch.setattr("kai_memory.ports.get_provider_for_model", lambda settings, model: object())
+    monkeypatch.setattr(sdk_module("ports"), "call_llm_text", fake_call)
+    monkeypatch.setattr(sdk_module("ports"), "get_provider_for_model", lambda settings, model: object())
     answerer = LiveAnswerer(LIVE_MODEL, max_calls=1, max_usd=1)
     assert asyncio.run(answerer(_request())) == "She lives in Leeds."
     assert seen == [{"max_tokens": 400, "thinking_mode": "disabled"}]
@@ -296,14 +297,14 @@ def test_answer_layer_checkpoint_store_errors_are_invalid():
 async def test_answer_fixture_clock_is_pinned_during_replay(monkeypatch):
     from datetime import datetime
     from types import SimpleNamespace
-    from kai_memory import ports
+    ports = sdk_module("ports")
     from memory_evaluation.eval import answering
 
     now = datetime(2026, 1, 2, tzinfo=UTC)
     seen = []
 
     async def replay(fixture, db, extractor, then):
-        from kai_memory.host_calls import utc_now
+        utc_now = sdk_module("host_calls").utc_now
 
         seen.append(utc_now())
         return {"id": fixture["id"], "status": "ok"}

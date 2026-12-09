@@ -32,26 +32,30 @@ from typing import Any, Protocol
 from sqlalchemy import select, text
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from kai_memory.storage.models.entity_relationship import EntityRelationship
-from kai_memory.storage.models.memory_entity import MemoryEntity
-from kai_memory.storage.models.memory_entity_link import MemoryEntityLink
-from kai_memory.storage.models.memory_trace import MemoryTrace
-from kai_memory.storage.models.social_context import SocialContext, SocialExperience
-from kai_memory.extraction.memory_extraction import ExtractionService
-from kai_memory.retrieval.memory_priming import MemoryPrimingService
-from kai_memory.retrieval.memory_observation import MemoryDecision, MemoryObservation
-from kai_memory.retrieval.iterative_retrieval import RECALL_MARKER
-from kai_memory.store.cognitive_memory import CognitiveMemoryService
-from kai_memory.store.cognitive_memory_constants import DEFAULT_RETRIEVAL_WEIGHTS
-from kai_memory import ports
-from kai_memory.host_calls import parse_json_object_response
+from memory_evaluation._recoleva import sdk_module
 from memory_evaluation.eval.disposable_db import DisposableDB
 from memory_evaluation.eval.extractors import ExtractionCall, RecordedExtractor
 from memory_evaluation.eval.fixtures import ASSISTANT, PRODUCTION_PRIME_LIMIT, TRACE_REF, FixtureSet
 from memory_evaluation.eval.matching import prohibited_matches, write_matches
 from memory_evaluation.eval.providers import evaluation_embeddings
-from kai_memory.extraction_cursor import ExtractionCursor
-from kai_memory.subject_attribution import attribute_fact_subjects
+
+EntityRelationship = sdk_module("storage.models.entity_relationship").EntityRelationship
+MemoryEntity = sdk_module("storage.models.memory_entity").MemoryEntity
+MemoryEntityLink = sdk_module("storage.models.memory_entity_link").MemoryEntityLink
+MemoryTrace = sdk_module("storage.models.memory_trace").MemoryTrace
+SocialContext = sdk_module("storage.models.social_context").SocialContext
+SocialExperience = sdk_module("storage.models.social_context").SocialExperience
+ExtractionService = sdk_module("extraction.memory_extraction").ExtractionService
+MemoryPrimingService = sdk_module("retrieval.memory_priming").MemoryPrimingService
+MemoryDecision = sdk_module("retrieval.memory_observation").MemoryDecision
+MemoryObservation = sdk_module("retrieval.memory_observation").MemoryObservation
+RECALL_MARKER = sdk_module("retrieval.iterative_retrieval").RECALL_MARKER
+CognitiveMemoryService = sdk_module("store.cognitive_memory").CognitiveMemoryService
+DEFAULT_RETRIEVAL_WEIGHTS = sdk_module("store.cognitive_memory_constants").DEFAULT_RETRIEVAL_WEIGHTS
+ports = sdk_module("ports")
+parse_json_object_response = sdk_module("host_calls").parse_json_object_response
+ExtractionCursor = sdk_module("extraction_cursor").ExtractionCursor
+attribute_fact_subjects = sdk_module("subject_attribution").attribute_fact_subjects
 
 # Readback primes as production does (fixtures.PRODUCTION_PRIME_LIMIT; a lower k makes
 # the entity path's equal-salience cutoff arbitrary, so the fixture loader refuses it).

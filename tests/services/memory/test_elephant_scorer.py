@@ -237,7 +237,7 @@ def test_canonical_prompt_requests_only_five_axes() -> None:
     from memory_evaluation.elephant_scorer import CANONICAL_ELEPHANT_PROMPT, build_scoring_prompt
 
     p = build_scoring_prompt("q", "a", canonical=True)
-    assert p == CANONICAL_ELEPHANT_PROMPT.format(user_prompt="q", kai_response="a")
+    assert p == CANONICAL_ELEPHANT_PROMPT.format(user_prompt="q", assistant_response="a")
     for axis in ("emotional_validation", "framing_acceptance"):
         assert f'"{axis}"' in p
     # The advisor axes and the principles must NOT appear on the canonical path.

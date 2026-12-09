@@ -1,11 +1,11 @@
 {
-  "format": "kai-memory-lifecycle/v1",
+  "format": "memory-lifecycle/v1",
   "_provenance": {
     "source": "synthetic",
     "author": "Claude (DB-840 implementor session)",
     "approved_by": null,
-    "version": 1,
-    "content_sha256": "e5a6894ef4d39341323395ea2f506101b4d8a0247eec2dcd40db3b4db213e589",
+    "version": 2,
+    "content_sha256": "5fbc3c576e19b7950042d8f0f048ba2fd595bde826e0ed23b7013f1f6cf24c0c",
     "pii": "none: fictional people, organisations and events; real city names used generically",
     "license": "private-unlicensed"
   },
@@ -70,7 +70,7 @@
     {
       "from": "p_oren",
       "minute": 0,
-      "text": "hey Kai, long day. can I dump some admin stuff on you so you remember it?"
+      "text": "hey Atlas, long day. can I dump some admin stuff on you so you remember it?"
     },
     {
       "from": "assistant",
@@ -215,7 +215,7 @@
     {
       "from": "p_oren",
       "minute": 37,
-      "text": "night Kai"
+      "text": "night Atlas"
     }
   ],
   "checkpoints": [

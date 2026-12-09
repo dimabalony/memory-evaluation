@@ -1,7 +1,10 @@
 from datetime import UTC, datetime
 import pytest
-from kai_memory import ports
+
+from memory_evaluation._recoleva import sdk_module
 from memory_evaluation.eval.standalone import recorded_host
+
+ports = sdk_module("ports")
 
 @pytest.fixture(autouse=True)
 def synthetic_host():

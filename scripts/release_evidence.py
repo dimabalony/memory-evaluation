@@ -16,6 +16,8 @@ import xml.etree.ElementTree as ET
 import zipfile
 from pathlib import Path, PurePosixPath
 
+from memory_evaluation._recoleva import sdk_namespace
+
 
 def sha256(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
@@ -150,7 +152,7 @@ def build_evidence(dist, reports, source_commit, sdk_wheel):
         scenarios[name] = sha256(path)
     return {
         "scenarios": scenarios,
-        "format": "memory-evaluation-release/v1",
+        "format": "memory-evaluation-release/v2",
         "distribution": "memory-evaluation",
         "version": version,
         "source_commit": source_commit,
@@ -166,7 +168,10 @@ def build_evidence(dist, reports, source_commit, sdk_wheel):
         "sdk": {
             **sdk,
             "installed_archive": verify_archive_origin(sdk_wheel, "recoleva"),
-            "installed_payloads": installed_payloads(sdk_wheel, "recoleva", "kai_memory"),
+            "package_relative_payloads": {
+                str(PurePosixPath(path).relative_to(sdk_namespace())): digest
+                for path, digest in installed_payloads(sdk_wheel, "recoleva", sdk_namespace()).items()
+            },
         },
         "tests": {
             name: junit(reports / filename, zero_skips=True)
@@ -190,7 +195,9 @@ def main():
         import importlib.util
 
         (wheel,) = args.dist.glob("*.whl")
-        forbidden = [name for name in ("kai_memory", "app", "sqlalchemy") if importlib.util.find_spec(name)]
+        forbidden = [name for name in ("recoleva", "app", "sqlalchemy") if importlib.util.find_spec(name)]
+        if any(dist.name == "recoleva" for dist in importlib.metadata.distributions()):
+            forbidden.append("recoleva")
         if forbidden:
             raise ValueError("neutral environment includes forbidden dependencies")
         report = {

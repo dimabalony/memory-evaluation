@@ -5,10 +5,12 @@ from types import SimpleNamespace
 
 import pytest
 
-from kai_memory import ports
+from memory_evaluation._recoleva import sdk_module
 from memory_evaluation.eval import answering
 from memory_evaluation.eval.fixtures import FixtureSet
 from memory_evaluation.eval.providers import TokenHashEmbedder, evaluation_embeddings
+
+ports = sdk_module("ports")
 
 
 def corpus(history="full"):
@@ -98,7 +100,7 @@ async def test_three_arms_share_all_nonretrieval_inputs_and_actual_production_cu
     assert all(answering.comparable_pair(rows[0], row) for row in rows[1:])
     assert len(calls) == 2 and all(not kw["record_access"] for _, kw in calls)
     cues = calls[1][1]["window_cues"]
-    from kai_memory.retrieval.iterative_retrieval import build_segment_cues
+    build_segment_cues = sdk_module("retrieval.iterative_retrieval").build_segment_cues
 
     assert [(cue.text, cue.weight) for cue in cues.segments] == build_segment_cues(
         ["Ilse moved to Leeds.", "Where does Ilse live?"]

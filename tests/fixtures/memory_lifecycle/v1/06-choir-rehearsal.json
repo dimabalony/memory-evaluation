@@ -1,5 +1,5 @@
 {
-  "format": "kai-memory-lifecycle/v1",
+  "format": "memory-lifecycle/v1",
   "id": "lc-06-choir-rehearsal",
   "title": "choir committee: overlapping names, multilingual facts and a late unextracted correction",
   "split": "tuning",
@@ -7,8 +7,8 @@
     "source": "synthetic",
     "author": "DB-840 synthetic corpus",
     "approved_by": null,
-    "version": 1,
-    "content_sha256": "7f401746a2e516895f1ff20e7262cb2a53b4ec378ba38c5173fca460da35561a",
+    "version": 2,
+    "content_sha256": "96fffc5101a914274bac9afa323feaab56be19d808fb99ac7c85f0fa1c943a0c",
     "pii": "none: fictional people, groups and events",
     "license": "private-unlicensed"
   },
