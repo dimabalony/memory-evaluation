@@ -145,8 +145,8 @@
       "type_b": "person"
     },
     {
-      "surface_a": "Kai",
-      "surface_b": "Kai",
+      "surface_a": "Atlas",
+      "surface_b": "Atlas",
       "type_a": "agent",
       "type_b": "person",
       "should_merge": false

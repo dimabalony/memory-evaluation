@@ -13,6 +13,7 @@ from types import SimpleNamespace
 
 import pytest
 
+from memory_evaluation._recoleva import sdk_module
 from memory_evaluation.eval.answering import PAIR_HASHES, check_answer
 from memory_evaluation.eval.budget import PilotBudgetExceeded, PriceCeiling, SharedPilotBudget
 from memory_evaluation.eval.fixtures import FixtureSet, load_fixture_set
@@ -47,12 +48,12 @@ def approved(tmp_path, *, max_calls=1000, max_usd="5"):
         source_tree_sha256="b" * 64,
         host="offline-test-host",
         runtime_identity={
-            "format": "kai-memory-pilot-runtime/v1",
+            "format": "memory-pilot-runtime/v1",
             "python": {"version": "3.13 synthetic", "executable": "/synthetic/python"},
             "sdk": {
                 "api_version": "2",
                 "version": "0.3.0",
-                "module_path": "/synthetic/site-packages/kai_memory",
+                "module_path": "/synthetic/site-packages/recoleva",
                 "tree_sha256": "d" * 64,
                 "installed_distribution_match": True,
             },
@@ -676,7 +677,7 @@ async def test_task_cancellation_persists_interruption_and_preserves_single_use_
 
 @pytest.mark.parametrize("outcome", ["complete", "failed", "interrupted"])
 async def test_default_repeat_diagnostics_bind_only_a_scoped_fixture_clock(tmp_path, outcome):
-    from kai_memory import ports
+    ports = sdk_module("ports")
 
     subset, plan, manifest = approved(tmp_path)
     approval = Path(plan["evidence"]["approval_manifest"])
@@ -744,7 +745,7 @@ async def test_default_repeat_diagnostics_bind_only_a_scoped_fixture_clock(tmp_p
 async def test_default_repeat_diagnostics_restore_the_callers_clock(tmp_path, monkeypatch, outcome):
     from datetime import UTC, datetime
 
-    from kai_memory import ports
+    ports = sdk_module("ports")
     from memory_evaluation.eval import diagnostics
     from memory_evaluation.eval.pilot import fixture_now
 

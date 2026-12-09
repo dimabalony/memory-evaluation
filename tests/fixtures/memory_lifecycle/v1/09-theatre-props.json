@@ -1,5 +1,5 @@
 {
-  "format": "kai-memory-lifecycle/v1",
+  "format": "memory-lifecycle/v1",
   "id": "lc-09-theatre-props",
   "title": "Theatre: provisional versus confirmed date, role reassignment and distinct actor attribution",
   "split": "held_out",
@@ -7,8 +7,8 @@
     "source": "synthetic",
     "author": "DB-840 synthetic corpus",
     "approved_by": null,
-    "version": 1,
-    "content_sha256": "52e632e096e5beb5a7907bdf37dd54f39f8b1faea09282366f5eb23d8e8f6adf",
+    "version": 2,
+    "content_sha256": "f4d1563348b1b3fee5338cadf29ddcfaf95e788b996f30abab57ca81e919b7cb",
     "pii": "none: fictional people, groups and events",
     "license": "private-unlicensed"
   },

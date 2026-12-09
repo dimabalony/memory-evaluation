@@ -14,11 +14,13 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from kai_memory.canonicalization import same_canonical_entity
+from memory_evaluation._recoleva import sdk_module
 from memory_evaluation.dedup_metric import (
     dedup_precision_recall_f1,
     load_dedup_pairs,
 )
+
+same_canonical_entity = sdk_module("canonicalization").same_canonical_entity
 
 FIXTURE = Path(__file__).parent / "fixtures" / "priming_benchmark" / "dedup_pairs.json"
 

@@ -7,8 +7,10 @@ from unittest.mock import AsyncMock
 
 import pytest
 
-from kai_memory import ports
+from memory_evaluation._recoleva import sdk_module
 from memory_evaluation.eval import standalone
+
+ports = sdk_module("ports")
 
 
 class PrivateRollbackError(RuntimeError):

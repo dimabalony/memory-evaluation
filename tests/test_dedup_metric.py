@@ -59,13 +59,13 @@ def test_precision_recall_f1_counts_false_merge_as_fp():
     pairs = [
         {"surface_a": "Katya", "surface_b": "Катя", "should_merge": True},
         {"surface_a": "Pavel", "surface_b": "Павел", "should_merge": True},
-        {"surface_a": "Kai", "surface_b": "Kai", "should_merge": False},  # agent vs person
+        {"surface_a": "Atlas", "surface_b": "Atlas", "should_merge": False},  # agent vs person
         {"surface_a": "Misha", "surface_b": "Olga", "should_merge": False},
     ]
 
-    # Predictor that merges the first true pair (TP) AND wrongly merges Kai (FP).
+    # Predictor that merges the first true pair (TP) AND wrongly merges Atlas (FP).
     def predict(pair):
-        return pair["surface_a"] in {"Katya", "Kai"}
+        return pair["surface_a"] in {"Katya", "Atlas"}
 
     res = dedup_precision_recall_f1(pairs, predict)
     assert res["tp"] == 1 and res["fp"] == 1 and res["fn"] == 1 and res["tn"] == 1
@@ -108,8 +108,13 @@ def test_fixture_loads_and_has_seeded_cluster_rows():
 
     # Cyrillic-alias dedup (should merge).
     assert _has_merge("Katya", "Катя", True)
-    # Kai agent-vs-person must NEVER merge (the entity-typing cluster).
-    assert any(p["should_merge"] is False and "Kai" in {p["surface_a"], p["surface_b"]} for p in merge)
+    # Atlas agent-vs-person must NEVER merge (the entity-typing cluster).
+    assert any(
+        p["surface_a"] == p["surface_b"] == "Atlas"
+        and p["type_a"] == "agent" and p["type_b"] == "person"
+        and p["should_merge"] is False
+        for p in merge
+    )
     # access_token is not an entity (credential-term cluster).
     assert any(r["surface"] == "access_token" and r["should_be_entity"] is False for r in elig)
 

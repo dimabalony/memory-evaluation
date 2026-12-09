@@ -108,9 +108,15 @@ async def test_ambiguous_judge_is_invalid():
 def test_neutral_runtime_with_sdk_and_sqlalchemy_blocked():
     script = """
 import importlib.abc, sys, asyncio
+from importlib.metadata import distribution, PackageNotFoundError
+forbidden = {'recoleva', 'sqlalchemy', 'app'}
+try:
+    forbidden.update(distribution('recoleva').read_text('top_level.txt').splitlines())
+except PackageNotFoundError:
+    pass
 class Block(importlib.abc.MetaPathFinder):
     def find_spec(self, fullname, *args):
-        if fullname.split('.')[0] in {'kai_memory', 'app', 'sqlalchemy'}:
+        if fullname.split('.')[0] in forbidden:
             raise ImportError('blocked ' + fullname)
 sys.meta_path.insert(0, Block())
 from tests.neutral.test_runner import test_same_runner_executes_independent_backends
@@ -118,6 +124,6 @@ from memory_evaluation.elephant_scorer import build_scoring_prompt
 from memory_evaluation.eval import load_fixture_set
 asyncio.run(test_same_runner_executes_independent_backends())
 assert 'USER PROMPT' in build_scoring_prompt('q', 'a', canonical=True)
-assert not {'kai_memory', 'sqlalchemy', 'app'}.intersection(sys.modules)
+assert not forbidden.intersection(sys.modules)
 """
     subprocess.run([sys.executable, "-c", script], check=True, env=os.environ.copy())

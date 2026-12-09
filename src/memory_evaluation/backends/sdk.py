@@ -12,10 +12,7 @@ from contextlib import asynccontextmanager
 from datetime import datetime
 from pathlib import Path
 
-import kai_memory
-from kai_memory.retrieval.memory_priming import MemoryPrimingService
-from kai_memory.store.cognitive_memory_constants import DEFAULT_RETRIEVAL_WEIGHTS
-
+from memory_evaluation._recoleva import sdk_module, sdk_namespace
 from memory_evaluation.contracts import BackendDescriptor, Retrieval
 from memory_evaluation.eval.disposable_db import DisposableDB
 from memory_evaluation.eval.extractors import RecordedExtractor
@@ -23,6 +20,9 @@ from memory_evaluation.eval.providers import evaluation_embeddings
 from memory_evaluation.eval.runner import _chat_context, _pinned_admins, _replay, run_write_readback, store_fingerprint
 from memory_evaluation.eval.standalone import recorded_host
 from memory_evaluation.runner import sha256
+
+MemoryPrimingService = sdk_module("retrieval.memory_priming").MemoryPrimingService
+DEFAULT_RETRIEVAL_WEIGHTS = sdk_module("store.cognitive_memory_constants").DEFAULT_RETRIEVAL_WEIGHTS
 
 
 def _verify_installed_sdk(version: str, artifact_sha256: str) -> None:
@@ -36,8 +36,9 @@ def _verify_installed_sdk(version: str, artifact_sha256: str) -> None:
         digest = archive["hash"].removeprefix("sha256=")
     if digest != artifact_sha256:
         raise ValueError("installed SDK archive differs from requested artifact")
-    package = Path(kai_memory.__file__).resolve().parent
-    installed_root = Path(distribution.locate_file("kai_memory")).resolve()
+    package = Path(sdk_module().__file__).resolve().parent
+    namespace = sdk_namespace()
+    installed_root = Path(distribution.locate_file(namespace)).resolve()
     if (
         package != installed_root
         or "site-packages" not in package.parts
@@ -45,14 +46,14 @@ def _verify_installed_sdk(version: str, artifact_sha256: str) -> None:
     ):
         raise ValueError("SDK import is shadowed or outside this interpreter's installation")
     for name, module in tuple(sys.modules.items()):
-        if name == "kai_memory" or name.startswith("kai_memory."):
+        if name == namespace or name.startswith(namespace + "."):
             origin = vars(module).get("__file__") if module is not None else None
             if origin and not Path(origin).resolve().is_relative_to(package):
                 raise ValueError("SDK submodule import is shadowed")
     recorded = set()
     for entry in distribution.files or ():
         name = str(entry)
-        if not name.startswith("kai_memory/") or "__pycache__" in Path(name).parts:
+        if not name.startswith(namespace + "/") or "__pycache__" in Path(name).parts:
             continue
         path = Path(distribution.locate_file(entry)).resolve()
         if not path.is_relative_to(package) or entry.hash is None or entry.hash.mode != "sha256":

@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import importlib.metadata
+import importlib.util
 import json
 import os
 import platform
@@ -16,9 +17,26 @@ import xml.etree.ElementTree as ET
 import zipfile
 from pathlib import Path, PurePosixPath
 
+from memory_evaluation._recoleva import sdk_namespace
+
 
 def sha256(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def forbidden_dependencies(sdk_wheel, sdk):
+    if sha256(sdk_wheel) != sdk["sha256"]:
+        raise ValueError("SDK wheel differs from pinned release")
+    metadata = f'{sdk["distribution"]}-{sdk["version"]}.dist-info/top_level.txt'
+    with zipfile.ZipFile(sdk_wheel) as archive:
+        namespace = archive.read(metadata).decode("utf-8").strip()
+    if not namespace.isidentifier():
+        raise ValueError("SDK wheel must declare a single import package")
+    names = {namespace, "recoleva", "app", "sqlalchemy"}
+    forbidden = {name for name in names if importlib.util.find_spec(name) is not None}
+    if any(dist.name == "recoleva" for dist in importlib.metadata.distributions()):
+        forbidden.add("recoleva")
+    return sorted(forbidden)
 
 
 def junit(path, *, zero_skips=False):
@@ -150,7 +168,7 @@ def build_evidence(dist, reports, source_commit, sdk_wheel):
         scenarios[name] = sha256(path)
     return {
         "scenarios": scenarios,
-        "format": "memory-evaluation-release/v1",
+        "format": "memory-evaluation-release/v2",
         "distribution": "memory-evaluation",
         "version": version,
         "source_commit": source_commit,
@@ -166,7 +184,10 @@ def build_evidence(dist, reports, source_commit, sdk_wheel):
         "sdk": {
             **sdk,
             "installed_archive": verify_archive_origin(sdk_wheel, "recoleva"),
-            "installed_payloads": installed_payloads(sdk_wheel, "recoleva", "kai_memory"),
+            "package_relative_payloads": {
+                str(PurePosixPath(path).relative_to(sdk_namespace())): digest
+                for path, digest in installed_payloads(sdk_wheel, "recoleva", sdk_namespace()).items()
+            },
         },
         "tests": {
             name: junit(reports / filename, zero_skips=True)
@@ -187,10 +208,11 @@ def main():
     args = parser.parse_args()
     args.reports.mkdir(parents=True, exist_ok=True)
     if args.neutral:
-        import importlib.util
-
         (wheel,) = args.dist.glob("*.whl")
-        forbidden = [name for name in ("kai_memory", "app", "sqlalchemy") if importlib.util.find_spec(name)]
+        if args.sdk_wheel is None:
+            parser.error("--sdk-wheel required to verify the neutral environment")
+        sdk = json.loads((Path(__file__).resolve().parents[1] / "sdk-artifact.json").read_text())
+        forbidden = forbidden_dependencies(args.sdk_wheel, sdk)
         if forbidden:
             raise ValueError("neutral environment includes forbidden dependencies")
         report = {

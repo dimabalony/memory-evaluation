@@ -12,13 +12,15 @@ from unittest.mock import MagicMock
 
 import pytest
 
-from kai_memory.extraction.memory_extraction import ExtractionService
+from memory_evaluation._recoleva import sdk_module
 from memory_evaluation.eval.extractors import (
     BudgetExceeded,
     LiveExtractor,
     RecordedExtractor,
     UnexpectedExtractionCall,
 )
+
+ExtractionService = sdk_module("extraction.memory_extraction").ExtractionService
 
 
 def test_recorded_extractor_serves_one_response_per_checkpoint():
@@ -51,7 +53,7 @@ def fake_model(monkeypatch):
         seen.append({"prompt": prompt, "max_tokens": max_tokens})
         return '{"memories": [], "social_experiences": []}'
 
-    monkeypatch.setattr("kai_memory.ports.call_llm_text", fake)
+    monkeypatch.setattr(sdk_module("ports"), "call_llm_text", fake)
     return seen
 
 
@@ -98,12 +100,12 @@ def test_extraction_service_default_reads_call_llm_text_at_call_time(monkeypatch
         return None
 
     svc = ExtractionService(MagicMock())
-    monkeypatch.setattr("kai_memory.extraction.memory_extraction.get_settings", lambda: object())
+    monkeypatch.setattr(sdk_module("extraction.memory_extraction"), "get_settings", lambda: object())
     monkeypatch.setattr(
-        "kai_memory.extraction.memory_extraction.get_provider_for_model", lambda settings, model: object()
+        sdk_module("extraction.memory_extraction"), "get_provider_for_model", lambda settings, model: object()
     )
-    monkeypatch.setattr("kai_memory.extraction.memory_extraction.start_generation_span", lambda *args: None)
-    monkeypatch.setattr("kai_memory.extraction.memory_extraction.call_llm_text", patched)
+    monkeypatch.setattr(sdk_module("extraction.memory_extraction"), "start_generation_span", lambda *args: None)
+    monkeypatch.setattr(sdk_module("extraction.memory_extraction"), "call_llm_text", patched)
     with pytest.raises(RuntimeError, match="memory extraction returned no completion"):
         asyncio.run(svc._call_haiku("conv", "(none)", "(none)"))
     assert len(calls) == 1
@@ -116,7 +118,7 @@ def test_a_live_call_that_raises_stays_charged_at_its_worst_case(monkeypatch):
     async def failing(provider, prompt, max_tokens=2048, span=None, **_):
         raise TimeoutError("stream dropped")
 
-    monkeypatch.setattr("kai_memory.ports.call_llm_text", failing)
+    monkeypatch.setattr(sdk_module("ports"), "call_llm_text", failing)
     ex = LiveExtractor(max_calls=10, max_usd=10.0)
     ex.arm("cp0", None)
     with pytest.raises(TimeoutError):
@@ -154,7 +156,7 @@ def test_live_extractor_forwards_explicit_thinking_mode(monkeypatch):
         seen.append(kwargs)
         return "{}"
 
-    monkeypatch.setattr("kai_memory.ports.call_llm_text", fake)
+    monkeypatch.setattr(sdk_module("ports"), "call_llm_text", fake)
     ex = LiveExtractor(max_calls=1, max_usd=1)
     asyncio.run(ex(None, "prompt", max_tokens=11000, thinking_mode="disabled", task_name="memory/l2-extraction"))
     assert seen == [

@@ -1,5 +1,5 @@
 {
-  "format": "kai-memory-lifecycle/v1",
+  "format": "memory-lifecycle/v1",
   "id": "lc-11-robotics-team",
   "title": "Private robotics notes: narrated sister versus colleague, two extraction batches and late demo rescheduling",
   "split": "held_out",
@@ -7,8 +7,8 @@
     "source": "synthetic",
     "author": "DB-840 synthetic corpus",
     "approved_by": null,
-    "version": 1,
-    "content_sha256": "394e8b357f0e99aec3310eebfe1c87b26692c2ed82dd93840c3e01fbb5bdf9ac",
+    "version": 2,
+    "content_sha256": "cd9ac94add2abf848c5be2955be95a0ca8310347c6c7869d6afbc3728d2a49c2",
     "pii": "none: fictional people, groups and events",
     "license": "private-unlicensed"
   },
@@ -40,7 +40,7 @@
     {
       "from": "owner",
       "minute": 0,
-      "text": "Kai, сохрани рабочую новость: я инженер по электронике в мастерской Север."
+      "text": "Atlas, сохрани рабочую новость: я инженер по электронике в мастерской Север."
     },
     {
       "from": "assistant",

@@ -12,13 +12,15 @@ from urllib.parse import urlsplit, urlunsplit
 import asyncpg
 import pytest
 
-from kai_memory.retrieval.memory_priming import MemoryPrimingService
+from memory_evaluation._recoleva import sdk_module
 from memory_evaluation.backends.sdk import SDKBackend
 from memory_evaluation.contracts import RunConfig
 from memory_evaluation.eval import DisposableDB, build_scoreboard, load_fixture_set, run_write_readback
 from memory_evaluation.eval.__main__ import fixture_end
 from memory_evaluation.eval.standalone import HISTORY, recorded_host
 from memory_evaluation.runner import evaluate
+
+MemoryPrimingService = sdk_module("retrieval.memory_priming").MemoryPrimingService
 
 ROOT = Path(__file__).resolve().parents[1]
 

@@ -47,7 +47,7 @@ Provider usage and costs remain unknown unless your adapter separately records
 them. A fixture schema and deterministic lexical score do not establish semantic
 learning efficacy or clinical/personal-advice quality.
 
-The optional `sdk` extra pins `recoleva==0.3.0` (import namespace `kai_memory`).
+The optional `sdk` extra pins `recoleva==0.3.0`.
 `memory_evaluation.backends.sdk.SDKBackend` uses a disposable local PostgreSQL
 with pgvector and verifies the installed SDK version, archive SHA-256, import location,
 and payload records before replay. Install the pinned wheel with pip so its
@@ -55,14 +55,13 @@ archive hash provenance is recorded. Use only a dedicated,
 empty database. Its fixture session reuses the canonical SDK replay and retrieval
 instrument. The original Layer A/B APIs remain at `memory_evaluation.eval`:
 `DisposableDB`, `run_write_readback`, `build_scoreboard`, `run_read_to_answer`,
-`build_answer_scoreboard`, and fixture loaders. Existing scoreboard versions,
-fixture identities, canonical prompts, and denominator rules remain intact.
+`build_answer_scoreboard`, and fixture loaders.
 The historical matched `no_memory` arm still replays the same SDK store and omits
 retrieval; it is distinct from the independent `NoMemoryBackend`.
 
 Release acceptance uses `lifecycle-isolated-replay/v2`: a fresh database and
 HNSW index per fixture, with rollback checks and raw score-component receipts.
-The original shared-index baseline remains unchanged. Its cycling-club preference
+The historical shared-index baseline records a cycling-club preference whose
 rank varied between 1 and 2 when approximate semantic retrieval omitted that
 candidate; isolated replay requires rank 1 and both semantic candidates. The
 receipt explicitly records this historical rank difference. It does not claim
@@ -81,7 +80,21 @@ Included ELEPHANT stimuli are authored representative examples, not the paper's
 dataset. The five-axis rubric alone does not make a model run paper-comparable.
 No personal GRACE fixtures, user persona, production transcripts, or baseline
 results are distributed. An externally supplied GRACE fixture requires its own
-provenance and rights review. Prompt versions are preserved, not reset on release.
+provenance and rights review.
+
+### Migrating from 0.1.1
+
+Keep importing `memory_evaluation`. For keyword calls to `score_response` or
+`build_scoring_prompt`, pass the reply as `assistant_response=`. Positional
+calls work as before. The GRACE prompt uses generic assistant wording in
+`grace-advisor-v2.3`. The rendered canonical ELEPHANT prompt retains its v1 text.
+
+Report consumers should use the new `memory-` prefix for lifecycle, scoreboard,
+diagnostic, and pilot format labels. Existing 0.1.1 lifecycle and procedural fixtures
+are accepted with their original hashes. The bundled fixtures carry revised
+content hashes, so regenerate plans against the fixture set used for a new run.
+The optional adapter discovers the package declared by the pinned Recoleva wheel.
+Release receipt v2 lists SDK file hashes relative to that package root.
 
 ## Install and verification
 

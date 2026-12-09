@@ -30,7 +30,7 @@ def validate_gold_row(row: Any) -> list[str]:
     Non-abstention rows MUST carry a non-empty answer AND non-empty provenance
     (the grounding contract). Abstention rows (``should_abstain`` / category
     ``abstention``) intentionally have no provenance — the point is the answer is
-    NOT in memory and Kai should decline.
+    NOT in memory and the assistant should decline.
     """
     if not isinstance(row, dict):
         return ["row is not a dict"]

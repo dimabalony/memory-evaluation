@@ -23,6 +23,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.13'
+      - name: Check tracked files for retired identifiers
+        run: python scripts/check_public_names.py
       - name: Build source archive and wheel from that archive
         run: |
           python -m pip install build
@@ -37,6 +39,11 @@ jobs:
               env.write(f'CANDIDATE_ROOT={root.resolve()}\n')
           PYCODE
       - run: python -m build --wheel --outdir "$GITHUB_WORKSPACE/rehearsal/dist" "$CANDIDATE_ROOT"
+      - name: Install exact SDK and evaluation archives in the SDK interpreter
+        working-directory: ${{ env.CANDIDATE_ROOT }}
+        run: |
+          python scripts/install_sdk_artifact.py
+          python -m pip install "$GITHUB_WORKSPACE"/rehearsal/dist/*.whl -r requirements-test.txt
       - name: Prove neutral runtime without SDK or ORM
         working-directory: ${{ env.CANDIDATE_ROOT }}
         env:
@@ -47,12 +54,8 @@ jobs:
           NEUTRAL="$GITHUB_WORKSPACE/rehearsal/neutral/bin/python"
           "$NEUTRAL" -m pip install "$DIST"/*.whl pytest pytest-asyncio mypy==1.20.0
           "$NEUTRAL" -m pytest tests/neutral --junitxml="$REPORTS/neutral.xml"
-          "$NEUTRAL" -I scripts/release_evidence.py --neutral --dist "$DIST" --reports "$REPORTS"
-      - name: Install exact SDK and evaluation archives
-        working-directory: ${{ env.CANDIDATE_ROOT }}
-        run: |
-          python scripts/install_sdk_artifact.py
-          python -m pip install "$GITHUB_WORKSPACE"/rehearsal/dist/*.whl -r requirements-test.txt
+          "$NEUTRAL" -I scripts/release_evidence.py --neutral --dist "$DIST" --reports "$REPORTS" \
+            --sdk-wheel "$CANDIDATE_ROOT/build/sdk/recoleva-0.3.0-py3-none-any.whl"
       - name: Full evaluation suite and disposable PostgreSQL replay
         working-directory: ${{ env.CANDIDATE_ROOT }}
         env:

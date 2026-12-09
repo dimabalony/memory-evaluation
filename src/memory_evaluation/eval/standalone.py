@@ -13,11 +13,18 @@ from sqlalchemy import BigInteger, Column, DateTime, MetaData, String, Table, se
 from sqlalchemy.dialects.postgresql import JSONB, UUID
 from sqlalchemy.orm import registry
 
-from kai_memory import AgentIdentity, Chat, MemorySettings, ModelRoles, NoopTelemetry, ports
-from kai_memory.configuration import NeutralHostPolicy
+from memory_evaluation._recoleva import sdk_module
 from memory_evaluation.eval.providers import TokenHashEmbedder
-from kai_memory.sdk import Message
-from kai_memory.host_calls import utc_now
+
+AgentIdentity = sdk_module().AgentIdentity
+Chat = sdk_module().Chat
+MemorySettings = sdk_module().MemorySettings
+ModelRoles = sdk_module().ModelRoles
+NoopTelemetry = sdk_module().NoopTelemetry
+ports = sdk_module("ports")
+NeutralHostPolicy = sdk_module("configuration").NeutralHostPolicy
+Message = sdk_module("sdk").Message
+utc_now = sdk_module("host_calls").utc_now
 
 logger = logging.getLogger(__name__)
 

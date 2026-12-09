@@ -29,12 +29,12 @@ from sqlalchemy import Table, text
 from sqlalchemy.ext.asyncio import AsyncEngine, AsyncSession, create_async_engine
 from sqlalchemy.pool import NullPool
 
-from kai_memory import ports
-from kai_memory.storage.disposable import (
-    LOCAL_HOSTS as LOCAL_HOSTS,
-    UnsafeDatabaseError as UnsafeDatabaseError,
-    check_url_is_local as check_url_is_local,
-)
+from memory_evaluation._recoleva import sdk_module
+
+ports = sdk_module("ports")
+LOCAL_HOSTS = sdk_module("storage.disposable").LOCAL_HOSTS
+UnsafeDatabaseError = sdk_module("storage.disposable").UnsafeDatabaseError
+check_url_is_local = sdk_module("storage.disposable").check_url_is_local
 
 # Tables that must be empty before a run seeds anything.
 EMPTY_BEFORE_SEEDING = ("conversation_messages", "memory_traces")
@@ -77,7 +77,7 @@ class DisposableDB:
     async def create_schema(self, history_table: Table) -> None:
         """Bootstrap fresh storage with the evaluation host's explicit history table."""
         from memory_evaluation.eval._models import metadata
-        from kai_memory.storage import bootstrap_disposable
+        bootstrap_disposable = sdk_module("storage").bootstrap_disposable
 
         engine = self._engine()
         try:

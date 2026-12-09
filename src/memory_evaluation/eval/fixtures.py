@@ -1,4 +1,4 @@
-"""Fixture format ``kai-memory-lifecycle/v1`` and its loader (DB-840).
+"""Fixture format ``memory-lifecycle/v1`` and its loader (DB-840).
 
 One fixture is one conversation replayed through the real persistence and L2 path:
 
@@ -30,7 +30,9 @@ from datetime import datetime
 from pathlib import Path
 from typing import Any
 
-FORMAT = "kai-memory-lifecycle/v1"
+from ._formats import accepts_format
+
+FORMAT = "memory-lifecycle/v1"
 PROVENANCE_SOURCES = frozenset({"synthetic", "sanitized", "production-derived"})
 _PROVENANCE_KEYS = ("source", "author", "approved_by", "version", "content_sha256", "pii")
 AVAILABILITIES = frozenset({"memory_only", "history_only", "both_agree", "history_conflicts_stale_memory", "nowhere"})
@@ -112,7 +114,7 @@ def provenance_issues(fixture: dict[str, Any]) -> list[str]:
 def structure_issues(fixture: dict[str, Any]) -> list[str]:
     """Structural problems that would make a run meaningless (empty: well-formed)."""
     issues: list[str] = []
-    if fixture.get("format") != FORMAT:
+    if not accepts_format(fixture.get("format"), FORMAT):
         issues.append(f"format must be {FORMAT!r}")
     if not fixture.get("id"):
         issues.append("id missing")

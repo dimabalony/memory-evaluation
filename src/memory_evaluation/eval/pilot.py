@@ -21,13 +21,15 @@ from pathlib import Path
 from itertools import combinations
 from typing import Any, cast
 
+from memory_evaluation._recoleva import sdk_module
+from memory_evaluation.eval._formats import accepts_format
 from memory_evaluation.eval.budget import PriceCeiling, SharedPilotBudget, positive_decimal
 from memory_evaluation.eval.extractors import ExtractionCall, RecordedExtractor, UnexpectedExtractionCall
 from memory_evaluation.eval.fixtures import AVAILABILITIES, FixtureSet, content_sha256
 
-PLAN_FORMAT = "kai-memory-pilot-plan/v1"
-APPROVAL_FORMAT = "kai-memory-pilot-approval/v1"
-REPORT_FORMAT = "kai-memory-pilot-report/v1"
+PLAN_FORMAT = "memory-pilot-plan/v1"
+APPROVAL_FORMAT = "memory-pilot-approval/v1"
+REPORT_FORMAT = "memory-pilot-report/v1"
 LLM_MODEL = "global.anthropic.claude-haiku-4-5-20251001-v1:0"
 EMBED_MODEL = "amazon.titan-embed-text-v1"
 PILOT_ARMS = ("no_memory", "last_message", "windowed")
@@ -146,7 +148,7 @@ def build_plan(
         "repeats": repeats,
         "arms": list(PILOT_ARMS),
         "cells": [{"extraction": extraction, "embedding": embedding} for extraction, embedding in CELLS],
-        "host_adapter": "standalone.recorded_host + explicit pilot adapters; no Kai application adapter",
+        "host_adapter": "standalone.recorded_host + explicit pilot adapters; no application-specific adapter",
         "policies": {
             "history_window": 30,
             "clock": "fixture start + final message minute + 1",
@@ -196,7 +198,7 @@ def build_plan(
             "global inference can route across AWS regions within the approved account; synthetic data only",
             "reservation ceiling uses UTF-8 byte bound plus endpoint envelope and approved price ceilings",
             "three repeats are diagnostics, not acceptance evidence",
-            "generic host only; no Kai adapter parity or human-reviewed semantic calibration",
+            "generic host only; no application-specific adapter parity or human-reviewed semantic calibration",
         ],
     }
 
@@ -221,7 +223,7 @@ class ApprovedPilot:
 
 def require_approval(manifest: dict[str, Any], current_plan: dict[str, Any]) -> ApprovedPilot:
     """Verify full plan equality before constructing any AWS client or reading identity files."""
-    if manifest.get("format") != APPROVAL_FORMAT or not isinstance(manifest.get("plan"), dict):
+    if not accepts_format(manifest.get("format"), APPROVAL_FORMAT) or not isinstance(manifest.get("plan"), dict):
         raise ApprovalError("a complete approval manifest is required")
     plan = manifest["plan"]
     sha = digest(plan)
@@ -258,7 +260,7 @@ def require_approval(manifest: dict[str, Any], current_plan: dict[str, Any]) -> 
     versions = runtime.get("versions") or {}
     required_versions = {"SQLAlchemy", "pgvector", "pydantic", "Unidecode", "asyncpg", "boto3", "botocore"}
     if (
-        runtime.get("format") != "kai-memory-pilot-runtime/v1"
+        not accepts_format(runtime.get("format"), "memory-pilot-runtime/v1")
         or sdk.get("api_version") != "2"
         or not sdk.get("installed_distribution_match")
         or not isinstance(sdk.get("tree_sha256"), str)
@@ -544,7 +546,7 @@ class PilotExtractor:
         if self._checkpoint is None or self._consumed:
             raise UnexpectedExtractionCall("pilot extraction needs one explicit checkpoint")
         self._consumed = True
-        from kai_memory.host_calls import parse_json_object_response
+        parse_json_object_response = sdk_module("host_calls").parse_json_object_response
 
         def validate(raw):
             parsed = parse_json_object_response(raw)
@@ -726,10 +728,11 @@ async def execute_pilot(
                 from memory_evaluation.eval.answering import run_read_to_answer
 
                 harness = run_read_to_answer
-            from kai_memory import ports
+            ports = sdk_module("ports")
             from memory_evaluation.eval.providers import TokenHashEmbedder
             from memory_evaluation.eval.standalone import recorded_host
-            from kai_memory.sdk import _parse_array, _parse_object
+            _parse_array = sdk_module("sdk")._parse_array
+            _parse_object = sdk_module("sdk")._parse_object
 
             for cell in plan["cells"]:
                 for repeat in range(plan["repeats"]):
@@ -777,7 +780,7 @@ async def execute_pilot(
             for cell in plan["cells"]:
                 partial = [r["report"] for r in reports if r["cell"] == cell]
                 try:
-                    from kai_memory import ports
+                    ports = sdk_module("ports")
 
                     with ports.scoped({"clock": lambda: fixture_now(fixtures.fixtures[0])}, inherit=True):
                         summary = summarize_fn(partial, fixtures) if partial else {"status": "not-run", "n_reports": 0}
