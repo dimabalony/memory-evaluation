@@ -109,7 +109,12 @@ def test_fixture_loads_and_has_seeded_cluster_rows():
     # Cyrillic-alias dedup (should merge).
     assert _has_merge("Katya", "Катя", True)
     # Atlas agent-vs-person must NEVER merge (the entity-typing cluster).
-    assert any(p["should_merge"] is False and "Atlas" in {p["surface_a"], p["surface_b"]} for p in merge)
+    assert any(
+        p["surface_a"] == p["surface_b"] == "Atlas"
+        and p["type_a"] == "agent" and p["type_b"] == "person"
+        and p["should_merge"] is False
+        for p in merge
+    )
     # access_token is not an entity (credential-term cluster).
     assert any(r["surface"] == "access_token" and r["should_be_entity"] is False for r in elig)
 
