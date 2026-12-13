@@ -47,7 +47,7 @@ Provider usage and costs remain unknown unless your adapter separately records
 them. A fixture schema and deterministic lexical score do not establish semantic
 learning efficacy or clinical/personal-advice quality.
 
-The optional `sdk` extra pins `recoleva==0.3.0`.
+The optional `sdk` extra pins `recoleva==0.4.0`.
 `memory_evaluation.backends.sdk.SDKBackend` uses a disposable local PostgreSQL
 with pgvector and verifies the installed SDK version, archive SHA-256, import location,
 and payload records before replay. Install the pinned wheel with pip so its

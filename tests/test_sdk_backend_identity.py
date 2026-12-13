@@ -17,7 +17,7 @@ def installed_identity():
     ].removeprefix("sha256=")
 
 
-def backend(digest, version="0.3.0"):
+def backend(digest, version="0.4.0"):
     return sdk.SDKBackend(
         DisposableDB("postgresql+asyncpg://postgres@localhost/evaluation", production_url=None),
         artifact_sha256=digest,

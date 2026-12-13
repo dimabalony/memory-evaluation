@@ -34,8 +34,8 @@ def test_missing_archive_origin_cannot_attest_installation(monkeypatch, tmp_path
 def test_neutral_proof_rejects_bare_sdk_package(monkeypatch, tmp_path):
     wheel = tmp_path / "sdk.whl"
     with zipfile.ZipFile(wheel, "w") as archive:
-        archive.writestr("recoleva-0.3.0.dist-info/top_level.txt", "example_sdk\n")
-    sdk = {"distribution": "recoleva", "version": "0.3.0", "sha256": evidence.sha256(wheel)}
+        archive.writestr("recoleva-0.4.0.dist-info/top_level.txt", "example_sdk\n")
+    sdk = {"distribution": "recoleva", "version": "0.4.0", "sha256": evidence.sha256(wheel)}
     (tmp_path / "example_sdk.py").write_text("")
     monkeypatch.syspath_prepend(str(tmp_path))
     monkeypatch.setattr(evidence.importlib.metadata, "distributions", lambda: ())
