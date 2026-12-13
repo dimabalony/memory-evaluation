@@ -55,14 +55,14 @@ jobs:
           "$NEUTRAL" -m pip install "$DIST"/*.whl pytest pytest-asyncio mypy==1.20.0
           "$NEUTRAL" -m pytest tests/neutral --junitxml="$REPORTS/neutral.xml"
           "$NEUTRAL" -I scripts/release_evidence.py --neutral --dist "$DIST" --reports "$REPORTS" \
-            --sdk-wheel "$CANDIDATE_ROOT/build/sdk/recoleva-0.3.0-py3-none-any.whl"
+            --sdk-wheel "$CANDIDATE_ROOT/build/sdk/recoleva-0.4.0-py3-none-any.whl"
       - name: Full evaluation suite and disposable PostgreSQL replay
         working-directory: ${{ env.CANDIDATE_ROOT }}
         env:
           REPORTS: ${{ github.workspace }}/rehearsal/reports
           EVAL_DATABASE_URL: postgresql+asyncpg://postgres:evaluation@localhost:5432/postgres
         run: |
-          export EVAL_SDK_WHEEL="$CANDIDATE_ROOT/build/sdk/recoleva-0.3.0-py3-none-any.whl"
+          export EVAL_SDK_WHEEL="$CANDIDATE_ROOT/build/sdk/recoleva-0.4.0-py3-none-any.whl"
           PYTHONPATH="$CANDIDATE_ROOT/tests" python -m pytest tests --junitxml="$REPORTS/unit.xml"
           python -I -m pytest integration --junitxml="$REPORTS/postgres.xml"
           python -I scripts/release_evidence.py --dist "$GITHUB_WORKSPACE/rehearsal/dist" \

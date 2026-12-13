@@ -153,7 +153,7 @@ def build_plan(
             "history_window": 30,
             "clock": "fixture start + final message minute + 1",
             "stage_c": "disabled: no reasoning-summary injection in pilot",
-            "parser": "SDK 0.3.0 default _parse_object/_parse_array",
+            "parser": "SDK 0.4.0 default _parse_object/_parse_array",
             "judge": "lexical diagnostics only; no semantic calibration",
             "retries": 0,
             "cache": "disabled; every embedding text is sent and charged",
@@ -261,7 +261,7 @@ def require_approval(manifest: dict[str, Any], current_plan: dict[str, Any]) -> 
     required_versions = {"SQLAlchemy", "pgvector", "pydantic", "Unidecode", "asyncpg", "boto3", "botocore"}
     if (
         not accepts_format(runtime.get("format"), "memory-pilot-runtime/v1")
-        or sdk.get("api_version") != "2"
+        or sdk.get("api_version") != "3"
         or not sdk.get("installed_distribution_match")
         or not isinstance(sdk.get("tree_sha256"), str)
         or re.fullmatch(r"[0-9a-f]{64}", sdk["tree_sha256"]) is None

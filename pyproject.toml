@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "memory-evaluation"
-version = "0.1.1"
+version = "0.2.0"
 description = "Backend-neutral memory evaluations and reproducible SDK lifecycle instruments"
 readme = "README.md"
 requires-python = ">=3.13"
@@ -13,7 +13,7 @@ license-files = ["LICENSE", "NOTICE", "FIXTURE_LICENSES.json"]
 dependencies = []
 
 [project.optional-dependencies]
-sdk = ["recoleva==0.3.0", "SQLAlchemy==2.0.41"]
+sdk = ["recoleva==0.4.0", "SQLAlchemy==2.0.41"]
 pilot = ["boto3>=1.40,<2"]
 test = ["pytest>=8,<10", "pytest-asyncio>=0.25,<2", "mypy==1.20.0"]
 

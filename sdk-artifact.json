@@ -1,7 +1,7 @@
 {
   "distribution": "recoleva",
-  "version": "0.3.0",
-  "source_revision": "89db73401f2764269213757beb8736f26eb4402b",
-  "url": "https://github.com/dimabalony/recoleva/releases/download/v0.3.0/recoleva-0.3.0-py3-none-any.whl",
-  "sha256": "ac531f7d31af11446c3502cba733459bd534517072f9a7a20ffd789eaf59ba1f"
+  "version": "0.4.0",
+  "source_revision": "37d42091d732c44a1ee38cc7cf74aa6205bafc23",
+  "url": "https://github.com/dimabalony/recoleva/releases/download/v0.4.0/recoleva-0.4.0-py3-none-any.whl",
+  "sha256": "350ef755a95687e534b9af2e67ec50a493296fdb6c198d932275a01047c14f11"
 }

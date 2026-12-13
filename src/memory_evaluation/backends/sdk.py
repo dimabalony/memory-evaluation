@@ -70,7 +70,7 @@ def _verify_installed_sdk(version: str, artifact_sha256: str) -> None:
 class SDKBackend:
     """Use an already bootstrapped disposable local database and exact SDK artifact."""
 
-    def __init__(self, db: DisposableDB, *, artifact_sha256: str, version: str = "0.3.0"):
+    def __init__(self, db: DisposableDB, *, artifact_sha256: str, version: str = "0.4.0"):
         if re.fullmatch(r"[0-9a-f]{64}", artifact_sha256) is None:
             raise ValueError("exact SDK wheel SHA-256 is required")
         _verify_installed_sdk(version, artifact_sha256)

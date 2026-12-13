@@ -51,8 +51,8 @@ def approved(tmp_path, *, max_calls=1000, max_usd="5"):
             "format": "memory-pilot-runtime/v1",
             "python": {"version": "3.13 synthetic", "executable": "/synthetic/python"},
             "sdk": {
-                "api_version": "2",
-                "version": "0.3.0",
+                "api_version": "3",
+                "version": "0.4.0",
                 "module_path": "/synthetic/site-packages/recoleva",
                 "tree_sha256": "d" * 64,
                 "installed_distribution_match": True,
